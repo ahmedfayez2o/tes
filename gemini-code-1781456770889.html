@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>World Countries MCQs Guide Book</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #34495e;
+            --accent-color: #2980b9;
+            --success-color: #27ae60;
+            --error-color: #c0392b;
+            --bg-color: #f4f6f7;
+            --card-bg: #ffffff;
+            --text-color: #333333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.8rem;
+        }
+
+        header p {
+            margin: 0.5rem 0 0 0;
+            font-size: 1rem;
+            opacity: 0.8;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            flex: 1;
+        }
+
+        .score-board {
+            background-color: var(--card-bg);
+            padding: 1rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            margin-bottom: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+        }
+
+        .quiz-card {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            border-left: 5px solid var(--accent-color);
+            transition: transform 0.2s;
+        }
+
+        .question-number {
+            font-size: 0.9rem;
+            color: var(--accent-color);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+
+        .question-text {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .options-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .option-item {
+            background-color: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 6px;
+            padding: 1rem;
+            margin-bottom: 0.75rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        .option-item:hover:not(.disabled) {
+            background-color: #e8f4fd;
+            border-color: var(--accent-color);
+        }
+
+        .option-item.correct {
+            background-color: #d4edda !important;
+            border-color: var(--success-color) !important;
+            color: #155724;
+            font-weight: bold;
+        }
+
+        .option-item.wrong {
+            background-color: #f8d7da !important;
+            border-color: var(--error-color) !important;
+            color: #721c24;
+        }
+
+        .option-item.disabled {
+            cursor: not-allowed;
+        }
+
+        .explanation {
+            margin-top: 1rem;
+            padding: 1rem;
+            background-color: #eef7fc;
+            border-left: 3px solid var(--accent-color);
+            border-radius: 4px;
+            display: none;
+            font-size: 0.95rem;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+        }
+
+        button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            font-size: 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        button:hover:not(:disabled) {
+            background-color: var(--secondary-color);
+        }
+
+        button:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+        }
+
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 1rem;
+            margin-top: auto;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>World Countries Guide Book</h1>
+        <p>Comprehensive Multiple Choice Questions (MCQs) Practice</p>
+    </header>
+
+    <div class="container">
+        <div class="score-board">
+            <span>Progress: <span id="current-idx">1</span>/<span id="total-questions">5</span></span>
+            <span>Score: <span id="score">0</span></span>
+        </div>
+
+        <div class="quiz-card">
+            <div class="question-number" id="q-number">Question 1</div>
+            <div class="question-text" id="q-text">Loading question...</div>
+            <ul class="options-list" id="options-container">
+                <!-- Options will be dynamic -->
+            </ul>
+            <div class="explanation" id="explanation-box">
+                <strong>Explanation:</strong> <span id="explanation-text"></span>
+            </div>
+        </div>
+
+        <div class="nav-buttons">
+            <button id="prev-btn" onclick="prevQuestion()" disabled>Previous</button>
+            <button id="next-btn" onclick="nextQuestion()">Next</button>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026 World Geography MCQs Guide-book. Built for Study and Reference.
+    </footer>
+
+    <script>
+        // Sample dataset for World Countries Questions
+        const quizData = [
+            {
+                question: "Which country has the largest population in East Asia and is known for the Great Wall?",
+                options: ["India", "Russia", "United States", "China"],
+                correct: 3, // Index 3 corresponds to "China"
+                explanation: "China is located in East Asia and is globally famous for its historic landmark, the Great Wall of China."
+            },
+            {
+                question: "What is the capital city of Australia?",
+                options: ["Sydney", "Melbourne", "Canberra", "Brisbane"],
+                correct: 2,
+                explanation: "Canberra was selected as the capital in 1908 as a compromise between rivals Sydney and Melbourne."
+            },
+            {
+                question: "Which country is completely surrounded by South Africa?",
+                options: ["Lesotho", "Swaziland", "Botswana", "Namibia"],
+                correct: 0,
+                explanation: "Lesotho is an enclaved country completely surrounded by the territory of South Africa."
+            },
+            {
+                question: "Through which of the following countries does the Equator NOT pass?",
+                options: ["Ecuador", "Indonesia", "Kenya", "India"],
+                correct: 3,
+                explanation: "The Equator passes through 13 countries across South America, Africa, and Asia, but it passes south of India."
+            },
+            {
+                question: "Which country is known as the 'Land of the Rising Sun'?",
+                options: ["South Korea", "Japan", "Thailand", "Vietnam"],
+                correct: 1,
+                explanation: "Japan is often referred to as the 'Land of the Rising Sun' because from China's perspective, the sun rises in the direction of Japan."
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let answeredQuestions = new Array(quizData.length).fill(null); // Tracks user choices
+
+        const qNumberEl = document.getElementById('q-number');
+        const qTextEl = document.getElementById('q-text');
+        const optionsContainer = document.getElementById('options-container');
+        const explanationBox = document.getElementById('explanation-box');
+        const explanationText = document.getElementById('explanation-text');
+        const currentIdxEl = document.getElementById('current-idx');
+        const totalQuestionsEl = document.getElementById('total-questions');
+        const scoreEl = document.getElementById('score');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+
+        // Initialize Quiz
+        function initQuiz() {
+            totalQuestionsEl.textContent = quizData.length;
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            const currentQuiz = quizData[currentQuestionIndex];
+            
+            // UI adjustments
+            currentIdxEl.textContent = currentQuestionIndex + 1;
+            qNumberEl.textContent = `Question ${currentQuestionIndex + 1}`;
+            qTextEl.textContent = currentQuiz.question;
+            
+            // Clear prior options
+            optionsContainer.innerHTML = '';
+            explanationBox.style.display = 'none';
+
+            // Generate options
+            currentQuiz.options.forEach((option, index) => {
+                const li = document.createElement('li');
+                li.classList.add('option-item');
+                li.textContent = option;
+                li.setAttribute('onclick', `selectOption(${index})`);
+                optionsContainer.appendChild(li);
+            });
+
+            // Handle button states
+            prevBtn.disabled = currentQuestionIndex === 0;
+            if (currentQuestionIndex === quizData.length - 1) {
+                nextBtn.textContent = "Finish";
+            } else {
+                nextBtn.textContent = "Next";
+            }
+
+            // If question was already answered previously, lock it in and show results
+            if (answeredQuestions[currentQuestionIndex] !== null) {
+                revealAnswer(answeredQuestions[currentQuestionIndex]);
+            }
+        }
+
+        function selectOption(selectedIndex) {
+            // Prevent changing answer if already answered
+            if (answeredQuestions[currentQuestionIndex] !== null) return;
+
+            answeredQuestions[currentQuestionIndex] = selectedIndex;
+            
+            // Check if correct and update score
+            if (selectedIndex === quizData[currentQuestionIndex].correct) {
+                score++;
+                scoreEl.textContent = score;
+            }
+
+            revealAnswer(selectedIndex);
+        }
+
+        function revealAnswer(selectedIndex) {
+            const correctIndex = quizData[currentQuestionIndex].correct;
+            const items = optionsContainer.getElementsByClassName('option-item');
+
+            for (let i = 0; i < items.length; i++) {
+                items[i].classList.add('disabled');
+                if (i === correctIndex) {
+                    items[i].classList.add('correct');
+                } else if (i === selectedIndex) {
+                    items[i].classList.add('wrong');
+                }
+            }
+
+            // Show explanation
+            explanationText.textContent = quizData[currentQuestionIndex].explanation;
+            explanationBox.style.display = 'block';
+        }
+
+        function nextQuestion() {
+            if (currentQuestionIndex < quizData.length - 1) {
+                currentQuestionIndex++;
+                loadQuestion();
+            } else {
+                alert(`Quiz complete! Your final score is ${score} out of ${quizData.length}.`);
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                loadQuestion();
+            }
+        }
+
+        // Start
+        initQuiz();
+    </script>
+</body>
+</html>
